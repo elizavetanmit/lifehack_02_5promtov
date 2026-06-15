@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5 промтов — @elizavetamit</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600;1,700&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink:    #2d3540;
+      --slate:  #586473;
+      --terra:  #a65729;
+      --cream:  #f5efea;
+      --greige: #c0b7b1;
+      --white:  #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      min-height: 100dvh;
+      hyphens: none;
+      word-break: normal;
+    }
+
+    input[type="radio"] { display: none; }
+
+    .wrap { max-width: 480px; margin: 0 auto; }
+
+    /* ── Шапка ── */
+    .header { padding: 32px 20px 20px; }
+    .eyebrow {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--terra); margin-bottom: 4px;
+    }
+    .series-tag {
+      font-size: 12px; color: var(--greige);
+      margin-bottom: 16px; letter-spacing: 0.02em; line-height: 1.5;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic; font-weight: 700;
+      font-size: 42px; line-height: 1.05;
+      letter-spacing: -0.02em; color: var(--ink); margin-bottom: 10px;
+    }
+    h1 em { color: var(--terra); }
+    .subtitle {
+      font-size: 14px; color: var(--slate); line-height: 1.6; margin-bottom: 20px;
+    }
+    .intro-card {
+      background: var(--ink); border-radius: 16px; padding: 20px 22px;
+    }
+    .intro-card p {
+      font-size: 14px; color: rgba(245,239,234,0.82); line-height: 1.65;
+    }
+    .intro-card strong { color: var(--cream); font-weight: 600; }
+
+    /* ── Sticky-вкладки ── */
+    .tabs-wrap {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--cream);
+      padding: 14px 20px 12px;
+      border-bottom: 1.5px solid rgba(192,183,177,0.4);
+    }
+    .tabs {
+      display: flex; gap: 8px; overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      flex-shrink: 0; cursor: pointer; display: block;
+      padding: 8px 16px; border-radius: 100px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.07em;
+      text-transform: uppercase;
+      border: 1.5px solid rgba(192,183,177,0.55);
+      background: var(--white); color: var(--slate);
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    #t1:checked ~ .wrap label[for="t1"],
+    #t2:checked ~ .wrap label[for="t2"],
+    #t3:checked ~ .wrap label[for="t3"],
+    #t4:checked ~ .wrap label[for="t4"],
+    #t5:checked ~ .wrap label[for="t5"] {
+      background: var(--terra); color: var(--cream); border-color: var(--terra);
+    }
+
+    /* ── Секции ── */
+    .section { display: none; padding: 24px 20px 56px; }
+
+    #t1:checked ~ .wrap #section-1 { display: block; }
+    #t2:checked ~ .wrap #section-2 { display: block; }
+    #t3:checked ~ .wrap #section-3 { display: block; }
+    #t4:checked ~ .wrap #section-4 { display: block; }
+    #t5:checked ~ .wrap #section-5 { display: block; }
+
+    /* ── Промт-шапка ── */
+    .prompt-header { margin-bottom: 16px; }
+    .prompt-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic; font-weight: 700;
+      font-size: 28px; line-height: 1.1; color: var(--ink); margin-bottom: 4px;
+    }
+    .prompt-when {
+      font-size: 13px; color: var(--slate); line-height: 1.45;
+    }
+
+    /* ── Промт-бокс ── */
+    .prompt-box { position: relative; margin-bottom: 14px; }
+    .box-label {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--terra); margin-bottom: 8px;
+    }
+    .prompt-text {
+      background: var(--white); border-radius: 14px;
+      padding: 16px 52px 16px 16px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px; line-height: 1.72; color: var(--ink);
+      white-space: pre-wrap;
+      border: 1.5px solid rgba(192,183,177,0.5);
+    }
+    .copy-btn {
+      position: absolute; top: 8px; right: 8px;
+      background: var(--ink); color: var(--cream); border: none;
+      border-radius: 8px; padding: 6px 11px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px; font-weight: 600; cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .copy-btn::before {
+      content: '';
+      position: absolute;
+      inset: -10px;
+    }
+    .copy-btn.copied { background: #3a7a4a; }
+
+    /* ── Совет от меня ── */
+    .liza-tip {
+      background: var(--white); border-radius: 14px; padding: 16px 18px;
+      border-left: 3px solid var(--terra); margin-bottom: 14px;
+    }
+    .tip-head {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--terra); margin-bottom: 10px;
+    }
+    .liza-tip p {
+      font-size: 14px; color: var(--slate); line-height: 1.65; margin-bottom: 8px;
+    }
+    .liza-tip p:last-child { margin-bottom: 0; }
+    .tip-hl {
+      display: inline; background: rgba(166,87,41,0.1);
+      border-radius: 4px; padding: 1px 5px;
+      font-weight: 600; color: var(--terra);
+    }
+
+    /* ── Разделитель ── */
+    .inner-divider {
+      border: none; border-top: 1px solid rgba(192,183,177,0.4); margin: 20px 0;
+    }
+
+    /* ── Сравнение до/после ── */
+    .compare { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+    .compare-block {
+      border-radius: 12px; padding: 14px 16px;
+      border: 1.5px solid rgba(192,183,177,0.45);
+    }
+    .compare-block.before { background: rgba(192,183,177,0.15); }
+    .compare-block.after  { background: rgba(166,87,41,0.07); border-color: rgba(166,87,41,0.3); }
+    .compare-label {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; margin-bottom: 8px;
+    }
+    .compare-block.before .compare-label { color: var(--greige); }
+    .compare-block.after  .compare-label { color: var(--terra); }
+    .compare-block p { font-size: 13px; color: var(--slate); line-height: 1.6; }
+    .compare-block.after p { color: var(--ink); }
+
+    /* ── Совместимость ── */
+    .compat-card {
+      background: var(--white); border-radius: 14px; padding: 16px 18px;
+      border: 1.5px solid rgba(192,183,177,0.45); margin-bottom: 14px;
+    }
+    .compat-label {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--terra); margin-bottom: 10px;
+    }
+    .compat { display: flex; gap: 8px; flex-wrap: wrap; }
+    .compat-tag {
+      background: var(--cream); border: 1.5px solid rgba(192,183,177,0.6);
+      border-radius: 8px; padding: 5px 10px;
+      font-size: 12px; font-weight: 600; color: var(--ink);
+      text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .ru-badge {
+      background: #2d6a2e; color: #fff; font-size: 9px; font-weight: 700;
+      padding: 2px 5px; border-radius: 4px; white-space: nowrap;
+    }
+    .compat-note {
+      font-size: 12px; color: var(--greige); line-height: 1.5;
+      margin-top: 10px; padding-top: 10px;
+      border-top: 1px solid rgba(192,183,177,0.4);
+    }
+
+    /* ── Футер ── */
+    .footer {
+      text-align: center; padding: 28px 20px 48px;
+      border-top: 1.5px solid rgba(192,183,177,0.45);
+    }
+    .footer-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic; font-weight: 700;
+      font-size: 26px; color: var(--ink); margin-bottom: 4px;
+    }
+    .footer-sub { font-size: 12px; color: var(--greige); margin-bottom: 20px; }
+    .footer-link {
+      display: inline-block; background: var(--ink); color: var(--cream);
+      text-decoration: none; font-size: 13px; font-weight: 600;
+      padding: 11px 22px; border-radius: 100px;
+      min-height: 44px; line-height: 22px;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Radio-переключатели ПЕРЕД .wrap -->
+<input type="radio" name="tab" id="t1" checked>
+<input type="radio" name="tab" id="t2">
+<input type="radio" name="tab" id="t3">
+<input type="radio" name="tab" id="t4">
+<input type="radio" name="tab" id="t5">
+
+<div class="wrap">
+
+  <!-- Шапка -->
+  <div class="header">
+    <p class="eyebrow">Расширенная версия</p>
+    <p class="series-tag">Для тех, кто написал ПРОМТЫ в комментарии</p>
+    <h1>5 промтов +<br><em>мои советы</em></h1>
+    <p class="subtitle">Промты из поста — это быстрые версии. Вот что добавила, чтобы ИИ попадал точнее в ответы.</p>
+    <div class="intro-card">
+      <p>Работают в <strong>любом ИИ</strong>.</p>
+    </div>
+  </div>
+
+  <!-- Sticky-вкладки -->
+  <div class="tabs-wrap">
+    <div class="tabs">
+      <label for="t1" class="tab">01 · Хаос</label>
+      <label for="t2" class="tab">02 · Обучение</label>
+      <label for="t3" class="tab">03 · Еда</label>
+      <label for="t4" class="tab">04 · Режим</label>
+      <label for="t5" class="tab">05 · Секрет</label>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════
+       СЕКЦИЯ 1 · ХАОС
+  ══════════════════════════════ -->
+  <div class="section" id="section-1">
+
+    <div class="prompt-header">
+      <div class="prompt-title">Расставить приоритеты&nbsp;на&nbsp;день</div>
+      <div class="prompt-when">Когда задач настолько много,&nbsp;что начинает тошнить&nbsp;и подступает тревога</div>
+    </div>
+
+    <div class="prompt-box">
+      <div class="box-label">Промт — скопируй</div>
+      <pre class="prompt-text" id="p1">Вот всё, что у меня в голове прямо сейчас: [список или надиктованный текст].
+
+Вычлени задачи, идеи и напоминания — даже мелкие.
+Оформи нумерованным списком с короткими заголовками.
+Расставь по приоритетам, сгруппируй похожие.
+Составь порядок дня с временными блоками.
+Добавляй перерывы не реже одного раза в 90 минут.
+
+Мой рабочий день: с [время] до [время].
+Я продуктивнее: [утром / в середине дня / вечером].
+Нельзя двигать: [встречи, звонки, обязательства].
+
+В конце выдели одно дело, которое важнее всего на сегодня.</pre>
+      <button class="copy-btn" onclick="copyText('p1', this)">Скопировать</button>
+    </div>
+
+    <div class="liza-tip">
+      <div class="tip-head">Совет от меня</div>
+      <p>Я надиктовываю голосовое прямо в приложение нейросети. Если у вас такой функции нет, можно надиктовать в ТГ с подпиской Премиум или WhatsApp и скопировать транскрипцию.</p>
+      <p><span class="tip-hl">«Когда я продуктивна»</span> добавила, потому что иначе ИИ ставил сложное на два часа дня, когда я уже никакашка. <span class="tip-hl">«Нельзя двигать»</span> — это для звонков или встреч, которые уже стоят в календаре. Без этого ИИ составляет план как будто у меня свободный день.</p>
+      <p>Вопрос про одно главное дело добавляю, потому что можно весь день что-то делать и к вечеру понять, что самое важное так и не сделала.</p>
+    </div>
+
+  </div>
+
+
+  <!-- ══════════════════════════════
+       СЕКЦИЯ 2 · ОБУЧЕНИЕ
+  ══════════════════════════════ -->
+  <div class="section" id="section-2">
+
+    <div class="prompt-header">
+      <div class="prompt-title">Разобраться&nbsp;с программой пошагово</div>
+      <div class="prompt-when">Когда нужно освоить новую программу&nbsp;или функцию</div>
+    </div>
+
+    <div class="prompt-box">
+      <div class="box-label">Промт — скопируй</div>
+      <pre class="prompt-text" id="p2">Разговаривай со мной как с тупенькой.
+
+Мне нужно сделать: [пишу что я хочу сделать].
+Программа: [название].
+Хочу в итоге получить: [описание результата].
+
+Не вываливай на меня всю теорию сразу, выдавай инструкцию пошагово: давай шаг 1, я выполню и вернусь к тебе с результатом, потом только переходи к шагу 2.
+Если скину скриншот, посмотри, всё ли там правильно, и только тогда давай следующий шаг.</pre>
+      <button class="copy-btn" onclick="copyText('p2', this)">Скопировать</button>
+    </div>
+
+    <div class="liza-tip">
+      <div class="tip-head">Совет от меня</div>
+      <p>Учиться с ИИ чему-то новому я не советую, потому что они часто ошибаются. А вот разобраться с конкретной программой, очень просто.</p>
+      <p><span class="tip-hl">«Хочу в итоге получить»</span> добавила, потому что однажды получила пошаговую инструкцию по функции, которая мне была не нужна.</p>
+      <p>Как я пользуюсь этим промтом: выполняю шаг 1 от ИИ, потом закидываю скриншот в нейросеть, и жду шаг 2. Если я что-то не понимаю, тут же спрашиваю обратно у ИИ.</p>
+    </div>
+
+  </div>
+
+
+  <!-- ══════════════════════════════
+       СЕКЦИЯ 3 · ЕДА
+  ══════════════════════════════ -->
+  <div class="section" id="section-3">
+
+    <div class="prompt-header">
+      <div class="prompt-title">Ужин&nbsp;из холодильника</div>
+      <div class="prompt-when">Вечером, когда нет идей. Занимает 2 минуты.</div>
+    </div>
+
+    <div class="prompt-box">
+      <div class="box-label">Промт — скопируй</div>
+      <pre class="prompt-text" id="p3">Вот фото моего холодильника [и запасов на полке].
+Предложи 2–3 варианта [ужина / завтрака / обеда] для [N человек].
+Только из того, что есть. Без дополнительных покупок.
+Время готовки — до [30] минут.
+Из техники есть: [духовка / мультиварка / аэрогриль / только плита].
+Мы не едим: [ваши ограничения — у нас, например, жареный лук, но сырой в салат можно].
+Мой уровень готовки: [только простое / уверенная / люблю готовить].</pre>
+      <button class="copy-btn" onclick="copyText('p3', this)">Скопировать</button>
+    </div>
+
+    <div class="liza-tip">
+      <div class="tip-head">Совет от меня</div>
+      <p>Список техники пишу всегда. Без этого может прилететь рецепт в духовке, которой нет. Или наоборот: что-то на плите, хотя мультиварка справится за 20 минут без моего вмешательства.</p>
+    </div>
+
+    <div class="compat-card">
+      <div class="compat-label">Работает в этих ИИ</div>
+      <div class="compat">
+        <a class="compat-tag" href="https://alice.yandex.ru/" target="_blank" rel="noopener">Яндекс Алиса <span class="ru-badge">без ВПН</span></a>
+        <a class="compat-tag" href="https://chat.deepseek.com/" target="_blank" rel="noopener">DeepSeek <span class="ru-badge">без ВПН</span></a>
+        <a class="compat-tag" href="https://chat.openai.com/" target="_blank" rel="noopener">ChatGPT</a>
+        <a class="compat-tag" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a>
+        <a class="compat-tag" href="https://claude.ai/" target="_blank" rel="noopener">Claude</a>
+      </div>
+      <p class="compat-note">Для варианта с фото нужна поддержка изображений. Алиса и DeepSeek — без ВПН. ChatGPT и Gemini — бесплатно, нужен ВПН.</p>
+    </div>
+
+  </div>
+
+
+  <!-- ══════════════════════════════
+       СЕКЦИЯ 4 · РЕЖИМ
+  ══════════════════════════════ -->
+  <div class="section" id="section-4">
+
+    <div class="prompt-header">
+      <div class="prompt-title">Составить распорядок дня&nbsp;на&nbsp;всю&nbsp;неделю</div>
+      <div class="prompt-when">Чтобы при этом&nbsp;не упахаться</div>
+    </div>
+
+    <div class="prompt-box">
+      <div class="box-label">Промт — скопируй</div>
+      <pre class="prompt-text" id="p4">Составь мне распорядок дня — так, чтобы всё успеть и не упахаться.
+
+Подъём в [время], отбой в [время].
+Сон — минимум [7–8] часов. Это не трогать.
+Рабочие часы: с [время] до [время].
+Работаю [из дома / в офисе / гибрид].
+В самые продуктивные часы ([утром / днём / вечером]) ставь сложные задачи.
+Обязательные дела: [дети, готовка, тренировка — всё, что нельзя убрать].
+Хочу добавить: [медитация, прогулка, чтение — что ещё хочу впихнуть].
+Не больше трёх крупных дел в день.
+Добавь перерывы не менее 1 раза в 90 минут.
+Вечером предусмотри минимум час без работы.
+Если план выглядит нереалистично, скажи прямо.</pre>
+      <button class="copy-btn" onclick="copyText('p4', this)">Скопировать</button>
+    </div>
+
+    <div class="liza-tip">
+      <div class="tip-head">Совет от меня</div>
+      <p>Последняя строчка — <span class="tip-hl">самая важная</span>. Без неё ИИ молча запихнёт двенадцать дел в восемь часов и выдаст красивое расписание, которое нельзя выполнить. Добавила после первого раза, когда год работала на трёх работах и ещё пыталась внедрить в свою жизнь спорт и лекции по дизайну, а потом схватила жёсткое выгорание.</p>
+      <p>Т.к. я ещё веду блог, запланировала себе время на планирование и съёмку контента раз в неделю. Например, я пишу, что вторник и четверг у меня офисные дни. Если у тебя есть что-то похожее, добавь явно — иначе этого в расписании не будет.</p>
+    </div>
+
+  </div>
+
+
+  <!-- ══════════════════════════════
+       СЕКЦИЯ 5 · СЕКРЕТ
+  ══════════════════════════════ -->
+  <div class="section" id="section-5">
+
+    <div class="prompt-header">
+      <div class="prompt-title">Как получить ответ под себя,&nbsp;а&nbsp;не&nbsp;шаблонный</div>
+      <div class="prompt-when">Добавь эту фразу&nbsp;в конец любого промта</div>
+    </div>
+
+    <div class="prompt-box">
+      <div class="box-label">Уточняющий промт — скопируй</div>
+      <pre class="prompt-text" id="p5">Прежде чем выдать свой ответ, задай мне уточняющие вопросы, чтобы выполнить задачу максимально эффективно. Если тебе не понятен контекст, спрашивай, не выдумывай факты.</pre>
+      <button class="copy-btn" onclick="copyText('p5', this)">Скопировать</button>
+    </div>
+
+    <div class="liza-tip">
+      <div class="tip-head">Совет от меня</div>
+      <p><span class="tip-hl">«Не выдумывай факты»</span> добавила специально. Без этого ИИ спокойно заполняет пробелы тем, чего нет — и ты опять получаешь шаблонный ответ.</p>
+    </div>
+
+    <hr class="inner-divider">
+
+    <div class="box-label" style="margin-bottom:12px;">Разница: без фразы vs с фразой</div>
+    <div class="compare">
+      <div class="compare-block before">
+        <div class="compare-label">Без фразы — ИИ сразу отвечает</div>
+        <p>Составь мне распорядок дня.<br>Получаешь: усреднённый шаблон «подъём в 7, завтрак в 7:30...»</p>
+      </div>
+      <div class="compare-block after">
+        <div class="compare-label">С фразой — ИИ сначала спрашивает</div>
+        <p>Составь мне распорядок дня. <span style="color:var(--terra);font-weight:600;">Прежде чем выдать свой ответ, задай мне уточняющие вопросы...</span><br>Получаешь: «Сколько у тебя детей? Есть ли удалённая работа?..» — и результат под тебя.</p>
+      </div>
+    </div>
+
+    <div class="liza-tip">
+      <div class="tip-head">Как использовать</div>
+      <p>Добавляй в конец любого промта — работает везде с любым ИИ.</p>
+    </div>
+
+  </div>
+
+
+  <!-- Футер -->
+  <div class="footer">
+    <div class="footer-name">Лиза Митрофанова</div>
+    <div class="footer-sub">металлург · блогер · рука об руку с ИИ</div>
+    <a class="footer-link" href="https://www.instagram.com/elizavetamit/" target="_blank" rel="noopener">
+      → Ещё лайфхаки в Instagram
+    </a>
+  </div>
+
+</div><!-- /.wrap -->
+
+<script>
+  function copyText(id, btn) {
+    var el   = document.getElementById(id);
+    var text = el.innerText || el.textContent;
+    navigator.clipboard.writeText(text).then(function() {
+      var orig = btn.textContent;
+      btn.textContent = 'Скопировано ✓';
+      btn.classList.add('copied');
+      setTimeout(function() { btn.textContent = orig; btn.classList.remove('copied'); }, 2000);
+    });
+  }
+</script>
+</body>
+</html>
